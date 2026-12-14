@@ -27,34 +27,85 @@ const kufi = Reem_Kufi({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.domain}`,
+    default: `${site.name} | معاني وتدبر 99 اسمًا`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  keywords: ["أسماء الله الحسنى", "99 names of Allah", "Asma Ul Husna", "معاني أسماء الله", "تدبر أسماء الله الحسنى", "أدلة أسماء الله الحسنى من القرآن والسنة"],
+  applicationName: site.name,
+  keywords: site.keywords,
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
   openGraph: {
-    title: `${site.name} | تدبّر وفهم المعاني`,
+    title: `${site.name} | معاني وتدبر 99 اسمًا`,
     description: site.description,
     url: site.url,
     siteName: site.name,
     locale: "ar_AR",
     type: "website",
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "أسماء الله الحسنى - معاني وتدبر" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.nameEn}`,
+    title: `${site.name} | معاني وتدبر 99 اسمًا`,
     description: site.description,
+    images: ["/og-image.svg"],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  category: "religion",
   icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='6' font-size='52'%3E%F0%9F%95%8C%3C/text%3E%3C/svg%3E",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.svg", type: "image/svg+xml" }],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    alternateName: site.nameEn,
+    url: site.url,
+    inLanguage: "ar",
+    description: site.description,
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/favicon.svg`,
+      sameAs: [site.repoUrl, "https://2.com.ly/", "https://5.com.ly/", "https://10.com.ly/"],
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${site.url}/names/?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "مشاريع com.ly الإسلامية",
+    url: site.url,
+    sameAs: [site.repoUrl, "https://2.com.ly/", "https://5.com.ly/", "https://10.com.ly/"],
+  };
+
   return (
     <html lang="ar" dir="rtl" className={`${amiri.variable} ${tajawal.variable} ${kufi.variable}`}>
       <body className="min-h-screen bg-[#071a13] text-white antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <div className="relative flex min-h-screen flex-col">
           <Navbar />
           <main className="relative z-10 flex-1">{children}</main>

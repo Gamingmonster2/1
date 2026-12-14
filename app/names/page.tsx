@@ -4,8 +4,9 @@ import { DotPattern } from "@/components/magicui/dot-pattern";
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 export const metadata: Metadata = {
-  title: "فهرس أسماء الله الحسنى",
-  description: "تصفح جميع أسماء الله الحسنى الـ 99 مع البحث والفلترة ومعاني كل اسم.",
+  title: "فهرس أسماء الله الحسنى الـ 99",
+  description: "تصفح فهرس أسماء الله الحسنى كاملة (99 اسمًا) مع البحث والفلترة. لكل اسم صفحة مستقلة تشمل المعنى والتدبر والدليل والمصدر.",
+  alternates: { canonical: "/names/" },
 };
 
 export default function NamesPage() {

@@ -6,7 +6,8 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "عن المشروع",
-  description: "تعرف على رسالة مشروع أسماء الله الحسنى وأهدافه.",
+  description: "تعرف على مشروع أسماء الله الحسنى: موقع يعرض 99 اسمًا بصفحات مستقلة مع المعنى والتدبر والدليل من القرآن والسنة والمصادر.",
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {
@@ -46,8 +47,11 @@ export default function AboutPage() {
                 <BookOpen className="h-5 w-5" />
               </div>
               <h2 className="font-kufi text-2xl mb-3">المحتوى</h2>
+              <p className="text-white/68 leading-9 mb-4">
+                يضم الموقع <span className="text-gold-300 font-semibold">99 اسماً</span>، ولكل اسم صفحة مستقلة تحتوي على الاسم بالعربية، النطق بالإنجليزية، المعنى، تدبر عملي (فهم معنى الاسم والعمل به)، ودليل من القرآن أو السنة عند توفره مع ذكر المصدر.
+              </p>
               <p className="text-white/68 leading-9">
-                يضم الموقع 99 اسماً، ولكل اسم صفحة مستقلة تحتوي على الاسم بالعربية، النطق بالإنجليزية، المعنى، تدبر عملي (فهم معنى الاسم والعمل به)، ومقطع قرآني أو إشارة معتبرة حيث أمكن.
+                <a className="text-gold-300 underline decoration-white/20 underline-offset-4" href="/sitemap.xml">خريطة الموقع (sitemap.xml)</a> جاهزة لأرشفة الصفحات في جوجل، وتشمل الصفحات الرئيسية و99 صفحة للأسماء. الكود المصدري: <a className="text-gold-300 underline decoration-white/20 underline-offset-4" href="https://github.com/Gamingmonster2/1" target="_blank" rel="noopener noreferrer">GitHub</a>.
               </p>
             </div>
           </BlurFade>

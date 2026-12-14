@@ -2,13 +2,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Heart, BookOpen, Home, Info, Sparkles } from "lucide-react";
+import { Menu, X, Heart, BookOpen, Home, Info, Globe } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "الرئيسية", icon: Home },
   { href: "/names", label: "الأسماء الحسنى", icon: BookOpen },
   { href: "/favorites", label: "المفضلة", icon: Heart },
+  { href: "/projects", label: "مشاريعنا", icon: Globe },
   { href: "/about", label: "عن المشروع", icon: Info },
 ];
 
@@ -21,14 +23,7 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
         <nav className="glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400/30 to-brand-500/30 border border-gold-400/30 text-gold-300 shadow-glow">
-              <Sparkles className="h-5 w-5" />
-              <span className="absolute inset-0 rounded-xl bg-gold-400/10 blur-md group-hover:bg-gold-400/20 transition" />
-            </div>
-            <div className="leading-tight">
-              <div className="font-kufi text-base sm:text-lg font-semibold text-white">أسماء الله الحسنى</div>
-              <div className="text-[10px] sm:text-xs text-brand-200/80 tracking-wide font-tajawal">1.com.ly</div>
-            </div>
+            <BrandLogo size={42} showWordmark subtitle="1.com.ly • تدبّر وفهم المعاني" />
           </Link>
 
           <div className="hidden md:flex items-center gap-1">

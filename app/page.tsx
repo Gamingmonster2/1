@@ -10,6 +10,12 @@ import { BorderBeam } from "@/components/magicui/border-beam";
 import { NameCard } from "@/components/name-card";
 import { DailyNameCard, DailyNameLink } from "@/components/daily-name";
 
+export const metadata = {
+  title: "أسماء الله الحسنى | معاني وتدبر 99 اسمًا مع الدليل",
+  description: "موقع أسماء الله الحسنى يعرض 99 اسمًا في صفحات مستقلة مع المعنى، التدبر وفهم المعنى، ودليل من القرآن أو السنة مع ذكر المصدر وروابط تحقق.",
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   const featured = [1, 2, 4, 17, 26, 33, 47, 93].map((n) => namesOfAllah[n - 1]).filter(Boolean);
 
@@ -155,6 +161,47 @@ export default function HomePage() {
             {featured.map((name, i) => (
               <BlurFade key={name.number} delay={0.06 + i * 0.04}>
                 <NameCard name={name} />
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Projects */}
+      <section className="relative py-16 sm:py-20">
+        <div className="container-max section-padding">
+          <BlurFade delay={0.05}>
+            <div className="flex items-end justify-between gap-4 mb-10 flex-wrap">
+              <div>
+                <span className="text-gold-300/90 text-sm font-medium">شبكة مشاريع com.ly</span>
+                <h2 className="font-kufi text-3xl sm:text-4xl font-bold mt-3">مشاريعنا الإسلامية الأخرى</h2>
+                <p className="text-white/60 mt-3 leading-8 max-w-2xl">مشاريع نافعة أخرى على نفس النطاق — تفتح في صفحة جديدة.</p>
+              </div>
+              <Link href="/projects" className="inline-flex items-center gap-2 text-gold-300 hover:text-gold-200 transition text-sm">
+                عرض كل المشاريع
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+            </div>
+          </BlurFade>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {[
+              { name: "البوابة الملكية للقرآن الكريم", domain: "2.com.ly", url: "https://2.com.ly/", desc: "استماع وتصفح سور القرآن الكريم بصوت قراء متعددين." },
+              { name: "تخصيص 5", domain: "5.com.ly", url: "https://5.com.ly/", desc: "أدعية صحيحة من الكتاب والسنة بتجربة سهلة للحفظ والمشاركة." },
+              { name: "The Holy Quran", domain: "10.com.ly", url: "https://10.com.ly/", desc: "مصحف إلكتروني مع ترجمة إنجليزية (Sher Ali)." },
+            ].map((p, i) => (
+              <BlurFade key={p.domain} delay={0.06 + i * 0.05}>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="glass-soft rounded-2xl overflow-hidden block hover:bg-white/[0.07] transition group">
+                  <div className="relative aspect-[16/9] bg-[#0b261c]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=900`} alt={p.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 transition" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071a13] via-transparent to-transparent opacity-80" />
+                    <div className="absolute top-3 left-3 rounded-full border border-white/15 bg-black/30 backdrop-blur px-3 py-1 text-[11px] text-white/85">{p.domain}</div>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-kufi text-xl text-white mb-2">{p.name}</h3>
+                    <p className="text-sm text-white/60 leading-7">{p.desc}</p>
+                  </div>
+                </a>
               </BlurFade>
             ))}
           </div>

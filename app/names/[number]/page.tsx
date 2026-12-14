@@ -14,24 +14,27 @@ export function generateMetadata({ params }: Props): Metadata {
   const num = Number(params.number);
   const name = getNameByNumber(num);
   if (!name) return { title: "اسم غير موجود" };
-  const title = `${name.arabic} (${name.transliteration})`;
-  const description = `${name.arabic} — ${name.meaningAr}`.slice(0, 160);
+  const title = `معنى اسم الله ${name.arabic} (${name.transliteration})`;
+  const description = `معنى اسم الله ${name.arabic} (${name.english}): ${name.meaningAr}. تدبر وفهم المعنى مع ذكر الدليل والمصدر.`.slice(0, 160);
   const url = `/names/${name.number}/`;
   return {
     title,
     description,
     alternates: { canonical: url },
+    keywords: [name.arabic, `معنى ${name.arabic}`, `اسم الله ${name.arabic}`, "أسماء الله الحسنى", "معاني أسماء الله الحسنى", name.transliteration, name.english],
     openGraph: {
-      title: `${name.arabic} | ${site.name}`,
+      title: `${title} | ${site.name}`,
       description,
       url,
       type: "article",
       locale: "ar_AR",
+      images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: `معنى اسم الله ${name.arabic}` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${name.arabic} | ${site.name}`,
+      title: `${title} | ${site.name}`,
       description,
+      images: ["/og-image.svg"],
     },
   };
 }

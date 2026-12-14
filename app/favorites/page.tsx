@@ -4,7 +4,8 @@ import { BlurFade } from "@/components/magicui/blur-fade";
 
 export const metadata: Metadata = {
   title: "الأسماء المفضلة",
-  description: "قائمة الأسماء الحسنى التي حفظتها للتدبر والرجوع إليها.",
+  description: "احفظ أسماء الله الحسنى للرجوع إليها لاحقًا ومتابعة التدبر وفهم المعاني.",
+  alternates: { canonical: "/favorites/" },
 };
 
 export default function FavoritesPage() {

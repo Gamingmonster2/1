@@ -1,0 +1,193 @@
+import Link from "next/link";
+import { ArrowLeft, BookOpen, Sparkles, Heart, Search, Compass } from "lucide-react";
+import { namesOfAllah } from "@/lib/names";
+import { BlurFade } from "@/components/magicui/blur-fade";
+import { ShimmerButton } from "@/components/magicui/shimmer-button";
+import { DotPattern } from "@/components/magicui/dot-pattern";
+import { Particles } from "@/components/magicui/particles";
+import { NumberTicker } from "@/components/magicui/number-ticker";
+import { BorderBeam } from "@/components/magicui/border-beam";
+import { NameCard } from "@/components/name-card";
+import { DailyNameCard, DailyNameLink } from "@/components/daily-name";
+
+export default function HomePage() {
+  const featured = [1, 2, 4, 17, 26, 33, 47, 93].map((n) => namesOfAllah[n - 1]).filter(Boolean);
+
+  return (
+    <div className="relative overflow-hidden">
+      {/* Hero */}
+      <section className="relative min-h-[92vh] flex items-center pt-28 pb-16">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(56,163,111,0.35),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_80%_60%,rgba(212,175,55,0.12),transparent_70%)]" />
+        <DotPattern className="opacity-40 [mask-image:radial-gradient(ellipse_70%_70%_at_center,black,transparent)]" />
+        <Particles className="absolute inset-0" quantity={55} color="#d4af37" staticity={30} />
+        <div className="absolute inset-0 pattern-islamic opacity-20 [mask-image:radial-gradient(ellipse_70%_70%_at_center,black,transparent)]" />
+
+        <div className="container-max section-padding relative">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="text-center lg:text-right">
+              <BlurFade delay={0.05}>
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/25 bg-gold-400/10 px-4 py-2 text-sm text-gold-200 mb-6">
+                  <Sparkles className="h-4 w-4 text-gold-300" />
+                  <span>تدبّر أسماء الله الحسنى وفهم معانيها</span>
+                </div>
+              </BlurFade>
+
+              <BlurFade delay={0.12}>
+                <p className="font-tajawal text-brand-100/80 text-lg sm:text-xl mb-3">
+                  وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا
+                </p>
+              </BlurFade>
+
+              <BlurFade delay={0.18}>
+                <h1 className="font-amiri text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-bold leading-[1.15] mb-6">
+                  <span className="gold-text">أسماء الله</span>
+                  <br />
+                  <span className="text-white">الحسنى</span>
+                </h1>
+              </BlurFade>
+
+              <BlurFade delay={0.24}>
+                <p className="text-white/68 text-base sm:text-lg leading-9 max-w-2xl mx-auto lg:mx-0 mb-8">
+                  تعرّف على أسماء الله الحسنى الـ 99 في تجربة عصرية هادئة تساعدك على التدبر وفهم المعاني.
+                  صفحة لكل اسم، مع المعنى، والتدبر، والدليل من القرآن والسنة.
+                </p>
+              </BlurFade>
+
+              <BlurFade delay={0.30}>
+                <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                  <Link href="/names">
+                    <ShimmerButton className="px-7 py-3.5 text-base">
+                      <BookOpen className="h-4 w-4" />
+                      تصفّح الأسماء
+                      <ArrowLeft className="h-4 w-4" />
+                    </ShimmerButton>
+                  </Link>
+                  <DailyNameLink />
+                </div>
+              </BlurFade>
+
+              <BlurFade delay={0.38}>
+                <div className="mt-10 flex items-center gap-8 justify-center lg:justify-start text-center">
+                  <div>
+                    <div className="text-3xl font-bold text-gold-300 font-tajawal">
+                      <NumberTicker value={99} />
+                    </div>
+                    <div className="text-xs text-white/50 mt-1">اسماً حسنى</div>
+                  </div>
+                  <div className="h-10 w-px bg-white/10" />
+                  <div>
+                    <div className="text-3xl font-bold text-gold-300 font-tajawal">
+                      <NumberTicker value={99} />
+                    </div>
+                    <div className="text-xs text-white/50 mt-1">صفحة مستقلة</div>
+                  </div>
+                  <div className="h-10 w-px bg-white/10" />
+                  <div>
+                    <div className="text-3xl font-bold text-gold-300 font-tajawal">∞</div>
+                    <div className="text-xs text-white/50 mt-1">أجر الذكر</div>
+                  </div>
+                </div>
+              </BlurFade>
+            </div>
+
+            <BlurFade delay={0.2} className="relative">
+              <DailyNameCard />
+            </BlurFade>
+          </div>
+        </div>
+
+        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#071a13] to-transparent" />
+      </section>
+
+      {/* Features */}
+      <section className="relative py-16 sm:py-20">
+        <div className="container-max section-padding">
+          <BlurFade delay={0.05}>
+            <div className="text-center mb-12">
+              <span className="text-gold-300/90 text-sm font-medium">تجربة مصممة بعناية</span>
+              <h2 className="font-kufi text-3xl sm:text-4xl font-bold mt-3 mb-4">كل ما تحتاجه في رحلة التدبر</h2>
+              <p className="text-white/60 max-w-2xl mx-auto leading-8">
+                واجهة هادئة، محتوى واضح، وتنظيم يجعل الوصول إلى أي اسم ومعناه سهلاً وسريعاً.
+              </p>
+            </div>
+          </BlurFade>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { icon: BookOpen, title: "99 صفحة مستقلة", desc: "كل اسم من أسماء الله الحسنى له صفحة خاصة بمحتوى منظم." },
+              { icon: Search, title: "بحث سريع", desc: "ابحث بالاسم أو المعنى أو الترجمة للوصول الفوري." },
+              { icon: Heart, title: "مفضلة شخصية", desc: "احفظ الأسماء التي تتدبرها للرجوع إليها بسهولة." },
+              { icon: Compass, title: "تدبر ودليل", desc: "معنى واضح، تدبر عملي، وذكر من القرآن أو السنة مع المصدر." },
+            ].map((f, i) => (
+              <BlurFade key={f.title} delay={0.08 + i * 0.05}>
+                <div className="glass-soft rounded-2xl p-6 h-full hover:bg-white/[0.07] transition group">
+                  <div className="h-12 w-12 rounded-xl bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-300 mb-4 group-hover:scale-105 transition">
+                    <f.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-semibold text-white mb-2">{f.title}</h3>
+                  <p className="text-sm text-white/60 leading-7">{f.desc}</p>
+                </div>
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured names */}
+      <section className="relative py-16 sm:py-20 bg-[#06130e]/50">
+        <div className="absolute inset-0 pattern-grid opacity-20 [mask-image:radial-gradient(ellipse_70%_60%_at_center,black,transparent)]" />
+        <div className="container-max section-padding relative">
+          <BlurFade delay={0.05}>
+            <div className="flex items-end justify-between gap-4 mb-10 flex-wrap">
+              <div>
+                <span className="text-gold-300/90 text-sm font-medium">من الأسماء الحسنى</span>
+                <h2 className="font-kufi text-3xl sm:text-4xl font-bold mt-3">تعرّف على أسماء مختارة للتدبر</h2>
+              </div>
+              <Link href="/names" className="inline-flex items-center gap-2 text-gold-300 hover:text-gold-200 transition text-sm">
+                عرض كل الأسماء
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+            </div>
+          </BlurFade>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {featured.map((name, i) => (
+              <BlurFade key={name.number} delay={0.06 + i * 0.04}>
+                <NameCard name={name} />
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative py-20 sm:py-28">
+        <div className="container-max section-padding">
+          <BlurFade delay={0.05}>
+            <div className="relative glass rounded-3xl p-8 sm:p-12 md:p-16 text-center overflow-hidden">
+              <BorderBeam size={300} duration={18} />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent_70%)]" />
+              <div className="relative">
+                <p className="font-amiri text-3xl sm:text-4xl text-white/90 mb-4">
+                  ﴿ وَاللَّهُ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا ﴾
+                </p>
+                <p className="text-white/55 mb-8">سورة الأعراف — 180</p>
+                <h2 className="font-kufi text-3xl sm:text-4xl font-bold mb-4">ابدأ التدبر في أسماء الله الحسنى</h2>
+                <p className="text-white/65 max-w-2xl mx-auto leading-8 mb-8">
+                  تدبّر اسمًا كل يوم وافهم معناه، وقرّبه من قلبك ودعائك.
+                </p>
+                <Link href="/names">
+                  <ShimmerButton className="mx-auto px-8 py-4 text-base">
+                    استكشف الأسماء الـ 99
+                    <ArrowLeft className="h-4 w-4" />
+                  </ShimmerButton>
+                </Link>
+              </div>
+            </div>
+          </BlurFade>
+        </div>
+      </section>
+    </div>
+  );
+}

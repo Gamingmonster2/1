@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Amiri, Tajawal, Reem_Kufi } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
@@ -23,6 +23,13 @@ const kufi = Reem_Kufi({
   variable: "--font-kufi",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#0b261c",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

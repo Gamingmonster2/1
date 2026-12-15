@@ -9,6 +9,7 @@ import { NumberTicker } from "@/components/magicui/number-ticker";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { NameCard } from "@/components/name-card";
 import { DailyNameCard, DailyNameLink } from "@/components/daily-name";
+import { PwaControls } from "@/components/pwa-controls";
 
 export const metadata = {
   title: "أسماء الله الحسنى | معاني وتدبر 99 اسمًا مع الدليل",
@@ -33,16 +34,21 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="text-center lg:text-right">
               <BlurFade delay={0.08}>
-                <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] backdrop-blur-xl px-6 py-8 sm:px-10 sm:py-10 shadow-[0_10px_40px_rgba(0,0,0,0.25)] mb-8">
+                <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] backdrop-blur-xl px-5 py-8 sm:px-10 sm:py-10 shadow-[0_10px_40px_rgba(0,0,0,0.25)] mb-8">
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(212,175,55,0.16),transparent_65%)]" />
                   <div className="absolute -top-10 -left-10 h-32 w-32 rounded-full bg-gold-400/10 blur-2xl" />
                   <div className="absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-brand-400/10 blur-2xl" />
-                  <div className="absolute inset-x-0 top-3 text-center pointer-events-none select-none">
-                    <span className="font-amiri text-5xl sm:text-6xl md:text-7xl text-white/[0.04]">أسماء الله الحسنى</span>
+                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center pointer-events-none select-none px-4">
+                    <span className="font-amiri text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white/[0.035] leading-none">أسماء الله الحسنى</span>
                   </div>
-                  <div className="relative text-center lg:text-right">
-                    <p className="font-amiri text-2xl sm:text-3xl md:text-4xl lg:text-[2.7rem] text-white/92 leading-[1.9] mb-4">
-                      ﴿ وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا ﴾
+                  <div className="relative text-center">
+                    <p
+                      className="font-amiri text-[1.75rem] sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white/92 leading-[1.85] sm:leading-[1.8] mb-5 px-1 text-center"
+                      style={{ textWrap: "balance" } as React.CSSProperties}
+                    >
+                      <span className="text-gold-300/85">﴿ </span>
+                      <span>وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ </span>
+                      <span className="whitespace-nowrap">بِهَا <span className="text-gold-300/85">﴾</span></span>
                     </p>
                     <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/20 bg-gold-400/10 px-4 py-1.5 text-xs sm:text-sm text-gold-200/85">
                       <span>سورة الأعراف</span>
@@ -78,6 +84,7 @@ export default function HomePage() {
                   </Link>
                   <DailyNameLink />
                 </div>
+                <PwaControls />
               </BlurFade>
 
               <BlurFade delay={0.38}>

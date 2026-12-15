@@ -2,13 +2,16 @@
   "name": "أسماء الله الحسنى - معاني وتدبر",
   "short_name": "أسماء الله الحسنى",
   "description": "تعرّف على أسماء الله الحسنى الـ 99 مع المعنى والتدبر والدليل من القرآن والسنة.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#071a13",
   "theme_color": "#0b261c",
   "lang": "ar",
   "dir": "rtl",
+  "categories": ["education", "books", "lifestyle"],
   "icons": [
     {
       "src": "/favicon.svg",

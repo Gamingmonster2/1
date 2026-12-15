@@ -6,12 +6,13 @@
 - المستودع: https://github.com/Gamingmonster2/1
 
 ## المزايا
-- صفحة مستقلة لكل اسم: `/names/1` إلى `/names/99`
+- صفحة مستقلة لكل اسم (روابط واضحة باسم الاسم): مثل `/names/1-ar-rahman/` (مع توافق للروابط الرقمية القديمة)
 - فهرس بحث/تصفية للأسماء
 - تصميم عربي RTL حديث بأسلوب Glass + لمسات Magic UI
 - روابط خارجية مفيدة (YouTube / Wikipedia / Google) لكل اسم
 - صفحة مشاريعنا (`/projects`) للربط بمشاريع com.ly الأخرى
-- SEO: `sitemap.xml`, `robots.txt`, OpenGraph, JSON-LD
+- PWA: إمكانية تثبيت الموقع كتطبيق + تذكير يومي باسم اليوم (عند فتح الموقع/التطبيق)
+- SEO: `sitemap.xml`, `robots.txt`, OpenGraph, JSON-LD, وملفات `llms.txt` / `ai.txt`
 - تصدير ثابت مناسب لـ Cloudflare Pages
 
 ## خريطة الموقع (للأرشفة)

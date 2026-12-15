@@ -23,6 +23,7 @@ export function Footer() {
               <li><Link href="/names" className="hover:text-gold-300 transition">فهرس الأسماء الحسنى</Link></li>
               <li><Link href="/favorites" className="hover:text-gold-300 transition">الأسماء المفضلة</Link></li>
               <li><Link href="/projects" className="hover:text-gold-300 transition">مشاريعنا</Link></li>
+              <li><Link href="/contact" className="hover:text-gold-300 transition">تواصل / ملاحظات</Link></li>
               <li><Link href="/about" className="hover:text-gold-300 transition">عن المشروع</Link></li>
             </ul>
           </div>

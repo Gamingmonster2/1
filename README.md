@@ -36,5 +36,12 @@ npm run build
 - Build output directory: `out`
 - Deploy command: (فارغ)
 
+### إعداد نموذج التواصل (Telegram)
+أضف متغيرات البيئة في Cloudflare Pages (Production/Preview):
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+
+النموذج يرسل الرسائل إلى `/api/contact` (Cloudflare Pages Function) ويضيف اسم الموقع تلقائيًا داخل الرسالة.
+
 ## ملاحظة محتوى
 يتم عرض الأحاديث/الأدلة فقط مع مصدر واضح. المحتوى قابل للمراجعة والتحديث.

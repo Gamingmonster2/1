@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { namesOfAllah } from "@/lib/names";
+import { namesOfAllah, getNameSlug } from "@/lib/names";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,10 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: p === "" ? 1 : 0.8,
   }));
   const namePages = namesOfAllah.map((n) => ({
-    url: `${base}/names/${n.number}/`,
+    url: `${base}/names/${getNameSlug(n)}/`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    priority: 0.8,
   }));
   return [...staticPages, ...namePages];
 }

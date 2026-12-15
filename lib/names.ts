@@ -24,6 +24,25 @@ export type NameOfAllah = {
   sources: NameSource[];
 };
 
+export function slugifyName(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+export function getNameSlug(name: Pick<NameOfAllah, "number" | "transliteration">): string {
+  return `${name.number}-${slugifyName(name.transliteration)}`;
+}
+
+export function getNameBySlug(slug: string): NameOfAllah | undefined {
+  const n = parseInt(String(slug).split("-")[0], 10);
+  if (!Number.isNaN(n)) return namesOfAllah.find((x) => x.number === n);
+  return undefined;
+}
+
 export const namesOfAllah: NameOfAllah[] = [
   { number: 1, arabic: "الرَّحْمَنُ", transliteration: "Ar-Rahman", english: "The Most Merciful", meaningAr: "ذو الرحمة الواسعة التي وسعت كل شيء، ورحمته عامة لجميع الخلق في الدنيا.", meaningEn: "The One whose mercy encompasses all creation; His vast mercy extends to all in this world.", tadabbur: "افتح قلبك لرحمته، فبابه لا يُغلق أمام من أقبل.", evidences: [{"type": "quran", "textAr": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "source": "سورة الفاتحة — الآية  1", "grade": ""}] as Evidence[], sources: [{"label": "القرآن الكريم (مرجع التحقق: Quran.com)", "url": "https://quran.com/"}, {"label": "تفسير أسماء الله الحسنى — عبد الرحمن السعدي (مرجع للمعاني)", "url": "https://ar.islamway.net/book/16936"}] as NameSource[] },
   { number: 2, arabic: "الرَّحِيمُ", transliteration: "Ar-Raheem", english: "The Especially Merciful", meaningAr: "المنعم برحمته الخاصة على المؤمنين، يوصلهم إلى رحمته الكاملة في الآخرة.", meaningEn: "The One who gives special mercy to the believers and leads them to eternal mercy.", tadabbur: "رحمته تلحقك حيثما كنت ما دمت تلجأ إليه.", evidences: [{"type": "quran", "textAr": "وَكَانَ بِالْمُؤْمِنِينَ رَحِيمًا", "source": "سورة الأحزاب — الآية  43", "grade": ""}] as Evidence[], sources: [{"label": "القرآن الكريم (مرجع التحقق: Quran.com)", "url": "https://quran.com/"}, {"label": "تفسير أسماء الله الحسنى — عبد الرحمن السعدي (مرجع للمعاني)", "url": "https://ar.islamway.net/book/16936"}] as NameSource[] },

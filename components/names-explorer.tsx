@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, Grid3X3, List, X } from "lucide-react";
-import { namesOfAllah } from "@/lib/names";
+import { namesOfAllah, getNameSlug } from "@/lib/names";
 import { NameCard } from "@/components/name-card";
 import { cn } from "@/lib/utils";
 
@@ -77,7 +77,7 @@ export function NamesExplorer() {
       ) : (
         <div className="space-y-3">
           {filtered.map((name) => (
-            <Link key={name.number} href={`/names/${name.number}`} className="block">
+            <Link key={name.number} href={`/names/${getNameSlug(name)}/`} className="block">
               <div className="glass-soft rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:bg-white/[0.07] transition border border-white/10">
                 <div className="h-11 w-11 shrink-0 rounded-xl bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-300 font-semibold text-sm">
                   {name.number}

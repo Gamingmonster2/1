@@ -2,16 +2,34 @@ import type { Metadata } from "next";
 import { NamesExplorer } from "@/components/names-explorer";
 import { DotPattern } from "@/components/magicui/dot-pattern";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { namesOfAllah, getNameSlug } from "@/lib/names";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "فهرس أسماء الله الحسنى الـ 99",
-  description: "تصفح فهرس أسماء الله الحسنى كاملة (99 اسمًا) مع البحث والفلترة. لكل اسم صفحة مستقلة تشمل المعنى والتدبر والدليل والمصدر.",
+  title: "فهرس أسماء الله الحسنى الـ 99 ومعانيها",
+  description: "فهرس أسماء الله الحسنى كاملة (99 اسمًا) مع المعنى والتدبر والدليل. ابحث عن أي اسم من أسماء الله الحسنى وافتح صفحته المستقلة.",
   alternates: { canonical: "/names/" },
+  keywords: ["أسماء الله الحسنى", "معاني أسماء الله الحسنى", "أسماء الله الحسنى 99", "فهرس أسماء الله الحسنى", "شرح أسماء الله الحسنى"],
 };
 
 export default function NamesPage() {
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "أسماء الله الحسنى",
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: namesOfAllah.length,
+    itemListElement: namesOfAllah.map((n) => ({
+      "@type": "ListItem",
+      position: n.number,
+      url: `${site.url}/names/${getNameSlug(n)}/`,
+      name: `${n.arabic} (${n.transliteration})`,
+    })),
+  };
+
   return (
     <div className="relative pt-28 pb-16 sm:pb-24 overflow-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_40%_at_50%_0%,rgba(56,163,111,0.20),transparent_70%)]" />
       <DotPattern className="opacity-30 [mask-image:radial-gradient(ellipse_70%_70%_at_center,black,transparent)]" />
       <div className="container-max section-padding relative">

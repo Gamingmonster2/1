@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowLeft, Copy, Check, Heart, Share2, BookOpen, Sparkles, ExternalLink, BadgeCheck, ScrollText } from "lucide-react";
 import type { NameOfAllah } from "@/lib/names";
-import { namesOfAllah } from "@/lib/names";
+import { namesOfAllah, getNameSlug } from "@/lib/names";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { cn } from "@/lib/utils";
@@ -278,7 +278,7 @@ export function NameDetail({ name }: { name: NameOfAllah }) {
       <BlurFade delay={0.3}>
         <div className="flex items-center justify-between gap-3 flex-wrap">
           {prev ? (
-            <Link href={`/names/${prev.number}`} className="glass-soft rounded-xl px-5 py-3 flex items-center gap-3 hover:bg-white/[0.08] transition min-w-[180px]">
+            <Link href={`/names/${getNameSlug(prev)}/`} className="glass-soft rounded-xl px-5 py-3 flex items-center gap-3 hover:bg-white/[0.08] transition min-w-[180px]">
               <ArrowRight className="h-4 w-4 text-gold-300" />
               <div>
                 <div className="text-[11px] text-white/45">الاسم السابق</div>
@@ -292,7 +292,7 @@ export function NameDetail({ name }: { name: NameOfAllah }) {
           </Link>
 
           {next ? (
-            <Link href={`/names/${next.number}`} className="glass-soft rounded-xl px-5 py-3 flex items-center gap-3 hover:bg-white/[0.08] transition min-w-[180px] justify-end text-left">
+            <Link href={`/names/${getNameSlug(next)}/`} className="glass-soft rounded-xl px-5 py-3 flex items-center gap-3 hover:bg-white/[0.08] transition min-w-[180px] justify-end text-left">
               <div className="text-right">
                 <div className="text-[11px] text-white/45">الاسم التالي</div>
                 <div className="font-amiri text-2xl text-white">{next.arabic}</div>
@@ -311,7 +311,7 @@ export function NameDetail({ name }: { name: NameOfAllah }) {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {related.map((n) => (
-              <Link key={n.number} href={`/names/${n.number}`} className="glass-soft rounded-2xl p-4 hover:bg-white/[0.07] transition text-center group">
+              <Link key={n.number} href={`/names/${getNameSlug(n)}/`} className="glass-soft rounded-2xl p-4 hover:bg-white/[0.07] transition text-center group">
                 <div className="text-xs text-white/35 mb-2">{n.number}</div>
                 <div className="font-amiri text-3xl sm:text-4xl text-white group-hover:text-gold-200 transition">{n.arabic}</div>
                 <div className="text-xs text-white/45 mt-2 line-clamp-1">{n.meaningAr}</div>

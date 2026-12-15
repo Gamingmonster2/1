@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Sparkles, Heart, Search, Compass } from "lucide-react";
-import { namesOfAllah } from "@/lib/names";
+import { ArrowLeft, BookOpen, Heart, Search, Compass } from "lucide-react";
+import { namesOfAllah, getNameSlug } from "@/lib/names";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import { DotPattern } from "@/components/magicui/dot-pattern";
@@ -32,24 +32,31 @@ export default function HomePage() {
         <div className="container-max section-padding relative">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="text-center lg:text-right">
-              <BlurFade delay={0.05}>
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/25 bg-gold-400/10 px-4 py-2 text-sm text-gold-200 mb-6">
-                  <Sparkles className="h-4 w-4 text-gold-300" />
-                  <span>تدبّر أسماء الله الحسنى وفهم معانيها</span>
+              <BlurFade delay={0.08}>
+                <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] backdrop-blur-xl px-6 py-8 sm:px-10 sm:py-10 shadow-[0_10px_40px_rgba(0,0,0,0.25)] mb-8">
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(212,175,55,0.16),transparent_65%)]" />
+                  <div className="absolute -top-10 -left-10 h-32 w-32 rounded-full bg-gold-400/10 blur-2xl" />
+                  <div className="absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-brand-400/10 blur-2xl" />
+                  <div className="absolute inset-x-0 top-3 text-center pointer-events-none select-none">
+                    <span className="font-amiri text-5xl sm:text-6xl md:text-7xl text-white/[0.04]">أسماء الله الحسنى</span>
+                  </div>
+                  <div className="relative text-center lg:text-right">
+                    <p className="font-amiri text-2xl sm:text-3xl md:text-4xl lg:text-[2.7rem] text-white/92 leading-[1.9] mb-4">
+                      ﴿ وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا ﴾
+                    </p>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/20 bg-gold-400/10 px-4 py-1.5 text-xs sm:text-sm text-gold-200/85">
+                      <span>سورة الأعراف</span>
+                      <span className="text-gold-400/60">•</span>
+                      <span>الآية 180</span>
+                    </div>
+                  </div>
                 </div>
               </BlurFade>
 
-              <BlurFade delay={0.12}>
-                <p className="font-tajawal text-brand-100/80 text-lg sm:text-xl mb-3">
-                  وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا
-                </p>
-              </BlurFade>
-
-              <BlurFade delay={0.18}>
-                <h1 className="font-amiri text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-bold leading-[1.15] mb-6">
-                  <span className="gold-text">أسماء الله</span>
-                  <br />
-                  <span className="text-white">الحسنى</span>
+              <BlurFade delay={0.16}>
+                <h1 className="font-amiri font-bold leading-[1.08] mb-6">
+                  <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-8xl gold-text">أسماء الله</span>
+                  <span className="block text-5xl sm:text-6xl md:text-7xl xl:text-8xl text-white mt-3">الحسنى</span>
                 </h1>
               </BlurFade>
 

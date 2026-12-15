@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { namesOfAllah, getNameByNumber } from "@/lib/names";
+import { namesOfAllah, getNameByNumber, getNameBySlug, getNameSlug } from "@/lib/names";
 import { NameDetail } from "@/components/name-detail";
 import { site } from "@/lib/site";
 
 type Props = { params: { number: string } };
 
 export function generateStaticParams() {
-  return namesOfAllah.map((n) => ({ number: String(n.number) }));
+  // Generate numeric and slug-based params for better SEO URLs.
+  const params: { number: string }[] = [];
+  for (const n of namesOfAllah) {
+    params.push({ number: String(n.number) });
+    params.push({ number: getNameSlug(n) });
+  }
+  return params;
 }
 
 export function generateMetadata({ params }: Props): Metadata {
-  const num = Number(params.number);
-  const name = getNameByNumber(num);
+  const name = getNameBySlug(params.number) || getNameByNumber(Number(params.number));
   if (!name) return { title: "اسم غير موجود" };
   const title = `معنى اسم الله ${name.arabic} (${name.transliteration})`;
   const description = `معنى اسم الله ${name.arabic} (${name.english}): ${name.meaningAr}. تدبر وفهم المعنى مع ذكر الدليل والمصدر.`.slice(0, 160);
-  const url = `/names/${name.number}/`;
+  const url = `/names/${getNameSlug(name)}/`;
   return {
     title,
     description,
@@ -40,9 +45,8 @@ export function generateMetadata({ params }: Props): Metadata {
 }
 
 export default function NamePage({ params }: Props) {
-  const num = Number(params.number);
-  const name = getNameByNumber(num);
-  if (!name || Number.isNaN(num)) notFound();
+  const name = getNameBySlug(params.number) || getNameByNumber(Number(params.number));
+  if (!name) notFound();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -50,7 +54,7 @@ export default function NamePage({ params }: Props) {
     headline: `${name.arabic} - ${name.transliteration}`,
     description: name.meaningAr,
     inLanguage: "ar",
-    mainEntityOfPage: `${site.url}/names/${name.number}/`,
+    mainEntityOfPage: `${site.url}/names/${getNameSlug(name)}/`,
     author: { "@type": "Organization", name: site.name },
     publisher: { "@type": "Organization", name: site.name },
   };

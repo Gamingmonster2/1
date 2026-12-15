@@ -51,7 +51,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/names/1"
+              href="/names/1-ar-rahman/"
               className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-gold-400/30 bg-gold-400/10 px-4 py-2 text-sm text-gold-200 hover:bg-gold-400/20 transition"
             >
               ابدأ الرحلة

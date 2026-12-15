@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ArrowLeft, Star } from "lucide-react";
-import { getDailyName } from "@/lib/names";
+import { getDailyName, getNameSlug } from "@/lib/names";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { useEffect, useState } from "react";
 import type { NameOfAllah } from "@/lib/names";
@@ -36,7 +36,7 @@ export function DailyNameCard() {
           </div>
           <div className="mt-6 flex items-center justify-center">
             <Link
-              href={`/names/${daily.number}`}
+              href={`/names/${getNameSlug(daily)}/`}
               className="inline-flex items-center gap-2 text-gold-300 hover:text-gold-200 transition text-sm"
             >
               اقرأ صفحة الاسم كاملة (المعنى والدليل)
@@ -54,7 +54,7 @@ export function DailyNameLink() {
   useEffect(() => { setDaily(getDailyName(new Date())); }, []);
   return (
     <Link
-      href={`/names/${daily.number}`}
+      href={`/names/${getNameSlug(daily)}/`}
       className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-white/85 hover:bg-white/10 hover:text-white transition backdrop-blur"
     >
       <Star className="h-4 w-4 text-gold-300" />
